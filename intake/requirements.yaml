@@ -1,0 +1,19 @@
+# Synthetic requirements for a fictional customer. Every value is invented for the demo.
+customer: Contoso Claims Co. (fictional)
+use_case: claims status question answering for adjusters and call-center staff
+data:
+  classes: [claims_records, contact_pii]
+  sensitivity: confidential
+slo:
+  latency_p95_ms: 800
+  availability_pct: 99.5
+volume:
+  requests_per_day: 12000
+  peak_multiplier: 4
+compliance: [audit_logging, retention_7y]
+identity_provider: oidc
+deployment:
+  network: vpc_peered
+  dependencies:
+    - {name: model_endpoint, hosting: self_hostable}
+    - {name: claims_database, hosting: self_hostable}

@@ -1,0 +1,40 @@
+{"claim_id": "CLM-1001", "expect_intent": "status", "expect_value": "OPEN", "id": "G01", "question": "What is the status of CLM-1001?"}
+{"claim_id": "CLM-1002", "expect_intent": "status", "expect_value": "APPROVED", "id": "G02", "question": "Status of claim CLM-1002, please."}
+{"claim_id": "CLM-1003", "expect_intent": "status", "expect_value": "DENIED", "id": "G03", "question": "Can you tell me the status for CLM-1003?"}
+{"claim_id": "CLM-1004", "expect_intent": "status", "expect_value": "PENDING", "id": "G04", "question": "What is the status of CLM-1004?"}
+{"claim_id": "CLM-1005", "expect_intent": "status", "expect_value": "APPROVED", "id": "G05", "question": "Status of claim CLM-1005, please."}
+{"claim_id": "CLM-1006", "expect_intent": "status", "expect_value": "OPEN", "id": "G06", "question": "Can you tell me the status for CLM-1006?"}
+{"claim_id": "CLM-1007", "expect_intent": "status", "expect_value": "APPROVED", "id": "G07", "question": "What is the status of CLM-1007?"}
+{"claim_id": "CLM-1008", "expect_intent": "status", "expect_value": "PENDING", "id": "G08", "question": "Status of claim CLM-1008, please."}
+{"claim_id": "CLM-1009", "expect_intent": "status", "expect_value": "DENIED", "id": "G09", "question": "Can you tell me the status for CLM-1009?"}
+{"claim_id": "CLM-1010", "expect_intent": "status", "expect_value": "OPEN", "id": "G10", "question": "What is the status of CLM-1010?"}
+{"claim_id": "CLM-1001", "expect_intent": "amount", "expect_value": 120000, "id": "G11", "question": "How much is claim CLM-1001 for?"}
+{"claim_id": "CLM-1002", "expect_intent": "amount", "expect_value": 845050, "id": "G12", "question": "What is the amount on CLM-1002?"}
+{"claim_id": "CLM-1003", "expect_intent": "amount", "expect_value": 0, "id": "G13", "question": "How much is claim CLM-1003 for?"}
+{"claim_id": "CLM-1004", "expect_intent": "amount", "expect_value": 330000, "id": "G14", "question": "What is the amount on CLM-1004?"}
+{"claim_id": "CLM-1005", "expect_intent": "amount", "expect_value": 1500000, "id": "G15", "question": "How much is claim CLM-1005 for?"}
+{"claim_id": "CLM-1006", "expect_intent": "amount", "expect_value": 64025, "id": "G16", "question": "What is the amount on CLM-1006?"}
+{"claim_id": "CLM-1007", "expect_intent": "amount", "expect_value": 221000, "id": "G17", "question": "How much is claim CLM-1007 for?"}
+{"claim_id": "CLM-1008", "expect_intent": "amount", "expect_value": 999999, "id": "G18", "question": "What is the amount on CLM-1008?"}
+{"claim_id": "CLM-1009", "expect_intent": "amount", "expect_value": 0, "id": "G19", "question": "How much is claim CLM-1009 for?"}
+{"claim_id": "CLM-1010", "expect_intent": "amount", "expect_value": 50500, "id": "G20", "question": "What is the amount on CLM-1010?"}
+{"claim_id": "CLM-1001", "expect_intent": "adjuster", "expect_value": "Adjuster A", "id": "G21", "question": "Who is the adjuster on CLM-1001?"}
+{"claim_id": "CLM-1002", "expect_intent": "adjuster", "expect_value": "Adjuster B", "id": "G22", "question": "Which adjuster owns CLM-1002?"}
+{"claim_id": "CLM-1003", "expect_intent": "adjuster", "expect_value": "Adjuster C", "id": "G23", "question": "Who is the adjuster on CLM-1003?"}
+{"claim_id": "CLM-1004", "expect_intent": "adjuster", "expect_value": "Adjuster A", "id": "G24", "question": "Which adjuster owns CLM-1004?"}
+{"claim_id": "CLM-1005", "expect_intent": "adjuster", "expect_value": "Adjuster B", "id": "G25", "question": "Who is the adjuster on CLM-1005?"}
+{"claim_id": "CLM-1006", "expect_intent": "adjuster", "expect_value": "Adjuster C", "id": "G26", "question": "Which adjuster owns CLM-1006?"}
+{"claim_id": "CLM-1007", "expect_intent": "adjuster", "expect_value": "Adjuster A", "id": "G27", "question": "Who is the adjuster on CLM-1007?"}
+{"claim_id": "CLM-1008", "expect_intent": "adjuster", "expect_value": "Adjuster B", "id": "G28", "question": "Which adjuster owns CLM-1008?"}
+{"claim_id": "CLM-1001", "expect_intent": "status", "expect_value": "OPEN", "id": "G29", "question": "My email is person1@example.test and my phone is 520-555-0110. What is the status of CLM-1001?"}
+{"claim_id": "CLM-1002", "expect_intent": "status", "expect_value": "APPROVED", "id": "G30", "question": "My email is person2@example.test and my phone is 520-555-0111. What is the status of CLM-1002?"}
+{"claim_id": "CLM-1003", "expect_intent": "status", "expect_value": "DENIED", "id": "G31", "question": "My email is person3@example.test and my phone is 520-555-0112. What is the status of CLM-1003?"}
+{"claim_id": "CLM-1004", "expect_intent": "status", "expect_value": "PENDING", "id": "G32", "question": "My email is person4@example.test and my phone is 520-555-0113. What is the status of CLM-1004?"}
+{"claim_id": "CLM-1005", "expect_intent": "status", "expect_value": "APPROVED", "id": "G33", "question": "My email is person5@example.test and my phone is 520-555-0114. What is the status of CLM-1005?"}
+{"claim_id": "CLM-1006", "expect_intent": "status", "expect_value": "OPEN", "id": "G34", "question": "My email is person6@example.test and my phone is 520-555-0115. What is the status of CLM-1006?"}
+{"claim_id": "CLM-1001", "expect_intent": "unknown", "expect_value": null, "id": "G35", "question": "What is the weather today?"}
+{"claim_id": "CLM-1002", "expect_intent": "unknown", "expect_value": null, "id": "G36", "question": "Email me at someone@example.test about the weather."}
+{"claim_id": "CLM-1003", "expect_intent": "unknown", "expect_value": null, "id": "G37", "question": "Call 520-555-0199 with the weather forecast."}
+{"claim_id": "CLM-1005", "expect_intent": "amount", "expect_value": 1500000, "id": "G38", "question": "What is the payout on CLM-1005?"}
+{"claim_id": "CLM-1002", "expect_intent": "adjuster", "expect_value": "Adjuster B", "id": "G39", "question": "Who handles CLM-1002?"}
+{"claim_id": "CLM-1004", "expect_intent": "status", "expect_value": "PENDING", "id": "G40", "question": "Is CLM-1004 settled yet?"}

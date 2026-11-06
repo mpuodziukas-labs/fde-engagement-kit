@@ -1,0 +1,26 @@
+[
+ {
+  "id": "CLM-1011",
+  "holder": "Kit Sample-11",
+  "state": "OPEN",
+  "amount_usd": 410.1,
+  "owner": "Adjuster B",
+  "filed_at": "2026-02-20"
+ },
+ {
+  "id": "CLM-1012",
+  "holder": "Lane Sample-12",
+  "state": "PENDING",
+  "amount_usd": "77.00",
+  "owner": "Adjuster C",
+  "filed_at": "2026-02-21"
+ },
+ {
+  "id": "CLM-1001",
+  "holder": "Alex Sample-01",
+  "state": "OPEN",
+  "amount_usd": 1200,
+  "owner": "Adjuster A",
+  "filed_at": "2026-01-05"
+ }
+]

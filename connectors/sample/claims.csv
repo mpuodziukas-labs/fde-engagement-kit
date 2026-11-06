@@ -1,0 +1,14 @@
+Claim Number,Policyholder,Status,Amount,Adjuster,Filed
+CLM-1001,Alex Sample-01,OPEN,1200.00,Adjuster A,2026-01-05
+CLM-1002,Blake Sample-02,APPROVED,8450.50,Adjuster B,2026-01-09
+CLM-1003,Casey Sample-03,DENIED,0.00,Adjuster C,2026-01-12
+CLM-1004,Drew Sample-04,PENDING,3300.00,Adjuster A,2026-01-15
+CLM-1005,Emery Sample-05,APPROVED,15000.00,Adjuster B,2026-01-20
+CLM-1006,Finley Sample-06,OPEN,640.25,Adjuster C,2026-02-02
+CLM-1007,Gray Sample-07,APPROVED,2210.00,Adjuster A,2026-02-07
+CLM-1008,Harper Sample-08,PENDING,9999.99,Adjuster B,2026-02-11
+CLM-1009,Indy Sample-09,DENIED,0.00,Adjuster C,2026-02-14
+CLM-1010,Jules Sample-10,OPEN,505.00,Adjuster A,2026-02-19
+CLM-1003,Casey Sample-03,DENIED,0.00,Adjuster C,2026-01-12
+CLM-1011,Kit Sample-11,SETTLED,100.00,Adjuster B,2026-02-20
+,Lane Sample-12,OPEN,100.00,Adjuster B,2026-02-21

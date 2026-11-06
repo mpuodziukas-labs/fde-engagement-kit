@@ -1,0 +1,8 @@
+# Success criteria agreed with the (fictional) customer before the PoC started.
+accuracy:
+  metric: wilson_lower_95   # lower bound of the 95 percent Wilson interval on exact-match accuracy
+  floor: 0.75
+latency_p95_ms:
+  ceiling: 800              # same number as slo.latency_p95_ms in intake/requirements.yaml
+zero_pii:
+  max_leaks: 0              # outputs containing an email, phone or SSN pattern
