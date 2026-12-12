@@ -44,7 +44,7 @@ QUESTIONS = [
      "answer": "Yes. The evaluation fails when an output contains a PII pattern.",
      "evidence": ["tests/test_poc.py::test_planted_pii_regression_fails"]},
     {"q": "Is the build reproducible?",
-     "answer": "Yes. Generated files are built twice and compared byte for byte.",
+     "answer": "Yes. The runbook, questionnaire and checklist are built twice and compared byte for byte.",
      "evidence": ["scripts/verify.sh::cmp"]},
     {"q": "Does the service authenticate callers?", "answer": "", "evidence": []},
     {"q": "Is there an independent penetration test report?", "answer": "", "evidence": []},
@@ -89,7 +89,7 @@ def render_questionnaire(questions, root):
         return target.is_file() and (not needle or needle in target.read_text(encoding="utf-8"))
 
     lines = ["# Security questionnaire: Contoso Claims Co. (fictional)", "",
-             "Synthetic engagement. Each answer points at the file or test that proves it.",
+             "Synthetic engagement. Each answer cites the file or test it rests on.",
              "A question with no resolvable evidence is printed as GAP and is not answered.", "",
              "| # | Question | Answer | Evidence |", "|---|---|---|---|"]
     for i, item in enumerate(questions, 1):

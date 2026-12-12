@@ -1,6 +1,6 @@
 # Security questionnaire: Contoso Claims Co. (fictional)
 
-Synthetic engagement. Each answer points at the file or test that proves it.
+Synthetic engagement. Each answer cites the file or test it rests on.
 A question with no resolvable evidence is printed as GAP and is not answered.
 
 | # | Question | Answer | Evidence |
@@ -16,7 +16,7 @@ A question with no resolvable evidence is printed as GAP and is not answered.
 | 9 | Is there a documented rollback procedure? | Yes. The runbook carries a rollback section for the chosen pattern. | `handoff/generate.py::## Rollback` |
 | 10 | Are acceptance criteria agreed up front and checked automatically? | Yes. Accuracy, latency and PII criteria are evaluated on a golden set, and a planted regression fails them. | `poc/criteria.yaml::zero_pii`, `tests/test_poc.py::test_planted_accuracy_regression_fails` |
 | 11 | Is a PII leak in an output detected? | Yes. The evaluation fails when an output contains a PII pattern. | `tests/test_poc.py::test_planted_pii_regression_fails` |
-| 12 | Is the build reproducible? | Yes. Generated files are built twice and compared byte for byte. | `scripts/verify.sh::cmp` |
+| 12 | Is the build reproducible? | Yes. The runbook, questionnaire and checklist are built twice and compared byte for byte. | `scripts/verify.sh::cmp` |
 | 13 | Does the service authenticate callers? | GAP | none |
 | 14 | Is there an independent penetration test report? | GAP | none |
 | 15 | Is there a third-party attestation such as SOC 2 or ISO 27001? | GAP | none |

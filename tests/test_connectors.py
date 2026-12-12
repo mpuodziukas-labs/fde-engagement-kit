@@ -20,6 +20,7 @@ def dead(tmp_path):
 
 
 def test_csv_maps_schema_and_converts_amount(tmp_path):
+    # covers: R4
     pipe, store = make(tmp_path)
     res = pipe.ingest_csv(HEADER + GOOD)
     assert res == {"accepted": 1, "duplicate": 0, "dead_lettered": 0}
@@ -39,6 +40,7 @@ def test_csv_maps_schema_and_converts_amount(tmp_path):
     ("CLM-2007,Pat,OPEN,1.00,Adjuster A,2026-03-01,extra\n", "column_count"),
 ])
 def test_malformed_rows_dead_lettered_and_good_rows_survive(tmp_path, row, reason):
+    # covers: R4
     pipe, store = make(tmp_path)
     res = pipe.ingest_csv(HEADER + row + GOOD)
     assert res == {"accepted": 1, "duplicate": 0, "dead_lettered": 1}
@@ -48,6 +50,7 @@ def test_malformed_rows_dead_lettered_and_good_rows_survive(tmp_path, row, reaso
 
 
 def test_missing_header_column_dead_letters_the_file(tmp_path):
+    # covers: R4
     pipe, store = make(tmp_path)
     res = pipe.ingest_csv("Claim Number,Status\nCLM-1,OPEN\n")
     assert res["accepted"] == 0 and res["dead_lettered"] == 1
@@ -55,6 +58,7 @@ def test_missing_header_column_dead_letters_the_file(tmp_path):
 
 
 def test_duplicate_rows_ingested_once(tmp_path):
+    # covers: R5
     pipe, store = make(tmp_path)
     assert pipe.ingest_csv(HEADER + GOOD + GOOD)["duplicate"] == 1
     again = pipe.ingest_csv(HEADER + GOOD)
@@ -64,6 +68,7 @@ def test_duplicate_rows_ingested_once(tmp_path):
 
 
 def test_same_key_different_content_is_a_conflict(tmp_path):
+    # covers: R5
     pipe, store = make(tmp_path)
     pipe.ingest_csv(HEADER + GOOD)
     res = pipe.ingest_csv(HEADER + GOOD.replace("12.50", "99.00"))
@@ -72,6 +77,7 @@ def test_same_key_different_content_is_a_conflict(tmp_path):
 
 
 def test_webhook_object_list_and_mapping(tmp_path):
+    # covers: R4
     pipe, store = make(tmp_path)
     one = {"id": "CLM-3001", "holder": "Q", "state": "PENDING", "amount_usd": 410.1, "owner": "Adjuster B", "filed_at": "2026-03-02"}
     assert pipe.ingest_webhook(json.dumps(one))["accepted"] == 1
@@ -81,6 +87,7 @@ def test_webhook_object_list_and_mapping(tmp_path):
 
 
 def test_webhook_malformed_json_and_bad_shape(tmp_path):
+    # covers: R4
     pipe, store = make(tmp_path)
     assert pipe.ingest_webhook("{not json")["dead_lettered"] == 1
     assert pipe.ingest_webhook("42")["dead_lettered"] == 1
@@ -90,6 +97,7 @@ def test_webhook_malformed_json_and_bad_shape(tmp_path):
 
 
 def test_retry_succeeds_after_transient_failures_with_backoff():
+    # covers: R6
     calls, sleeps = [], []
 
     def flaky():
@@ -103,6 +111,7 @@ def test_retry_succeeds_after_transient_failures_with_backoff():
 
 
 def test_retry_exhaustion_raises():
+    # covers: R6
     sleeps = []
 
     def always():
@@ -114,6 +123,7 @@ def test_retry_exhaustion_raises():
 
 
 def test_retry_exhaustion_dead_letters_the_record(tmp_path):
+    # covers: R6
     store = Store()
 
     def writer(rec):
@@ -128,6 +138,7 @@ def test_retry_exhaustion_dead_letters_the_record(tmp_path):
 
 
 def test_failed_write_does_not_burn_the_dedupe_key(tmp_path):
+    # covers: R5
     store, state = Store(), {"fail": True}
 
     def writer(rec):
@@ -142,6 +153,7 @@ def test_failed_write_does_not_burn_the_dedupe_key(tmp_path):
 
 
 def test_check_unique_flags_a_double_ingest():
+    # covers: R5
     s = Store()
     rec = {"claim_id": "CLM-1"}
     s.rows.extend([rec, dict(rec)])
@@ -149,6 +161,7 @@ def test_check_unique_flags_a_double_ingest():
 
 
 def test_sample_files_ingest_to_expected_counts(tmp_path):
+    # covers: R4
     root = Path(__file__).resolve().parent.parent / "connectors" / "sample"
     pipe, store = make(tmp_path)
     c = pipe.ingest_csv((root / "claims.csv").read_text())
