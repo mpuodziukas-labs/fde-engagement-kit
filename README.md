@@ -55,6 +55,26 @@ Set `data.sensitivity` to `internal` and drop the strict compliance needs: the c
 
 `bash scripts/verify.sh --selftest` plants four defects and runs one control. Each defect must be caught by a separate detector: contradictory requirements accepted, a duplicate row ingested twice, PII reaching the model stub, a questionnaire answer with no evidence. The control must stay clean and non-empty. Result: 5/5.
 
+## Prior art
+
+- Microsoft Presidio: detects and redacts personal data in text with trained recognizers and many entity types.
+- promptfoo: runs prompt and model evaluations against test cases and assertions.
+- Great Expectations: declares data-quality expectations and validates tables against them.
+
+What this adds: one fictional engagement, from intake to handoff, wired so each stage is checked by a script and the stub model keeps the run offline and repeatable.
+
+## Failure modes
+
+Limits first: every row below is about the stub and the synthetic fixtures, not a real model or a real customer.
+
+| How this breaks | How the repo notices | What it does not catch |
+|---|---|---|
+| Contradictory requirements pass intake | `bash scripts/verify.sh --selftest` plants one; `tests/test_intake.py` | Contradictions the validator has no rule for |
+| A duplicate or conflicting claim is ingested twice | `tests/test_connectors.py::test_duplicate_rows_ingested_once` and `test_same_key_different_content_is_a_conflict`; selftest plant | Duplicates that differ in the key field itself |
+| Redaction misses a PII shape | `tests/test_service.py::test_pii_redacted_before_model`; the SSN mutant in `make mutants` | Any shape outside the three regular expressions (email, phone, SSN) |
+| The accuracy criterion passes on a degraded model | `python3 -m poc.eval --plant accuracy` must FAIL | A real model: the stub and the golden set share one author |
+| A questionnaire answer cites evidence that does not exist | `handoff/audit.py` via `tests/test_handoff.py::test_audit_flags_answered_row_with_missing_evidence`; selftest plant | Evidence that exists but does not support the answer |
+
 ## Limitations
 
 - The model is a stub with keyword matching. Accuracy here (37 of 40 on the golden set, three misses planted on purpose) measures the stub and the fixture only.
