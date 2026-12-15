@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/mpuodziukas-labs/fde-engagement-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/mpuodziukas-labs/fde-engagement-kit/actions/workflows/ci.yml)
 
-Proves: taking a customer from requirements to a running, evaluated, handed-off LLM integration. One fictional customer ("Contoso Claims Co."), a deterministic stub model behind an interface, no network, no model calls.
+Shows: taking a customer from requirements to a running, evaluated, handed-off LLM integration. One fictional customer ("Contoso Claims Co."), a deterministic stub model behind an interface, no network, no model calls.
 
 Python 3 standard library plus `pyyaml` and `pytest`.
 
