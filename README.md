@@ -10,6 +10,12 @@ Python 3 standard library plus `pyyaml` and `pytest`.
 
 The customer is fictional and every number, name and record is synthetic. The model is a deterministic stub behind a one-method interface, so no result here says anything about how a real model would behave. This is a method demo, not a client engagement: it shows how the work is structured and checked, not an outcome for any organization.
 
+## Quickstart
+
+```sh
+make test
+```
+
 ## What it shows
 
 | Section | What it does | Solutions architect and FDE tasks it shows |
