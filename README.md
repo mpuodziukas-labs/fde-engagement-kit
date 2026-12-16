@@ -1,6 +1,26 @@
 # fde-engagement-kit
 
-Contoso Claims Co. is a fictional customer, and this is a training scenario, not a client engagement. The kit takes that customer from requirements to a running, evaluated, handed-off LLM integration behind a deterministic stub model, with no network and no model calls.
+Contoso Claims Co. is a fictional customer, and this is a training scenario, not a client engagement. The kit takes that customer from requirements to a running, evaluated, handed-off LLM integration. It sits behind a deterministic stub model, with no network and no model calls.
+
+<!-- if-then:begin sha=f6726271 -->
+Fails the proof-of-concept exit criteria when a planted PII leak reaches model outputs.
+
+| if | then | expect |
+|---|---|---|
+| you want to see the planted PII regression flip the exit criteria to FAIL | run `python3 -m poc.eval --plant pii` | exit 1, last lines below |
+
+```text
+accuracy: 37/40 = 0.925 wilson95 [0.801, 0.974] floor on lower bound 0.75: PASS
+latency_p95: p95 0.009 ms ceiling 800 ms (wall time of the stub pipeline, not of a model): PASS
+zero_pii: 2 of 40 outputs contain PII, max 0: FAIL
+```
+
+| caught | limit |
+|---|---|
+| accuracy 37/40 = 0.925 PASS; latency_p95 PASS; zero_pii: 2 of 40 outputs contain PII, max 0: FAIL | The model is a keyword stub and the 40-case golden set shares its author, so accuracy measures the stub only. |
+
+Exit 1 here is the gate holding this repo's own planted cases. It does not grade any other result.
+<!-- if-then:end -->
 
 [![CI](https://github.com/mpuodziukas-labs/fde-engagement-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/mpuodziukas-labs/fde-engagement-kit/actions/workflows/ci.yml)
 
@@ -53,7 +73,7 @@ Set `data.sensitivity` to `internal` and drop the strict compliance needs: the c
 
 ## Selftest
 
-`bash scripts/verify.sh --selftest` plants four defects and runs one control. Each defect must be caught by a separate detector: contradictory requirements accepted, a duplicate row ingested twice, PII reaching the model stub, a questionnaire answer with no evidence. The control must stay clean and non-empty. Result: 5/5.
+`bash scripts/verify.sh --selftest` plants four defects and runs one control. Each defect must be caught by a separate detector. The defects are contradictory requirements accepted, a duplicate row ingested twice, PII reaching the model stub, and a questionnaire answer with no evidence. The control must stay clean and non-empty. Result: 5/5.
 
 ## Prior art
 
@@ -61,7 +81,7 @@ Set `data.sensitivity` to `internal` and drop the strict compliance needs: the c
 - promptfoo: runs prompt and model evaluations against test cases and assertions.
 - Great Expectations: declares data-quality expectations and validates tables against them.
 
-What this adds: one fictional engagement, from intake to handoff, wired so each stage is checked by a script and the stub model keeps the run offline and repeatable.
+What this adds: one fictional engagement, from intake to handoff. A script checks each stage, and the stub model keeps the run offline and repeatable.
 
 ## Failure modes
 
