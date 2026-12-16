@@ -46,9 +46,9 @@ Each requirement has one ID and names the command whose output decides it. A tes
 | cause | check |
 |---|---|
 | a requirement is added with no test | `tests/test_spec_trace.py` fails naming it (R15) |
-| the stub is mistaken for a real model | non-goals and limits state it; the evaluation line labels itself as the stub pipeline |
+| the stub is mistaken for a real model | non-goals and limits state it; the evaluation line labels itself as the stub pipeline: `python3 -m poc.eval` |
 | a generated document drifts from its generator | built twice and compared in `scripts/verify.sh`; golden file checked against its generator (R10) |
-| a questionnaire answer cites evidence that is gone | the audit resolves each citation to a file and symbol (R12) |
+| a questionnaire answer cites evidence that is gone | the audit resolves each citation to a file and symbol (R12): `python3 -m pytest -q tests/test_handoff.py -k audit_flags` |
 
 ## Traceability
 
