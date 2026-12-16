@@ -16,12 +16,14 @@ PII_TEXT = "mail jane.doe@example.test or 520-555-0142 ssn 123-45-6789"
 
 
 def test_redact_removes_email_phone_ssn():
+    # covers: R7
     out, n = redact(PII_TEXT)
     assert n == 3 and not pii_in(out)
     assert "[EMAIL]" in out and "[PHONE]" in out and "[SSN]" in out
 
 
 def test_pii_in_detects_each_kind():
+    # covers: R7
     assert pii_in("a@b.test") and pii_in("520-555-0142") and pii_in("123-45-6789")
     assert not pii_in("claim CLM-1001 is OPEN")
 
@@ -35,16 +37,19 @@ def test_pii_in_detects_each_kind():
     {"question": "x" * 501, "claim_id": "CLM-1001"},
 ])
 def test_rejects_bad_input(obj):
+    # covers: R8
     ok, err = validate_request(obj)
     assert ok is None and err
 
 
 def test_accepts_good_input():
+    # covers: R8
     ok, err = validate_request({"question": "status?", "claim_id": "CLM-1001"})
     assert err is None and ok["claim_id"] == "CLM-1001"
 
 
 def test_pii_redacted_before_model():
+    # covers: R7
     model = StubModel()
     pipe = Pipeline(RECORDS, model)
     code, body = pipe.answer({"question": "what is the status? " + PII_TEXT, "claim_id": "CLM-1001"})
@@ -54,12 +59,14 @@ def test_pii_redacted_before_model():
 
 
 def test_model_never_sees_policyholder():
+    # covers: R7
     model = StubModel()
     Pipeline(RECORDS, model).answer({"question": "status?", "claim_id": "CLM-1001"})
     assert "Alex" not in json.dumps(model.seen)
 
 
 def test_structured_answers():
+    # covers: R8
     pipe = Pipeline(RECORDS, StubModel())
     _, s = pipe.answer({"question": "What is the status of CLM-1001?", "claim_id": "CLM-1001"})
     _, a = pipe.answer({"question": "How much is it for?", "claim_id": "CLM-1001"})
@@ -73,6 +80,7 @@ def test_structured_answers():
 
 
 def test_unknown_claim_is_404():
+    # covers: R8
     code, body = Pipeline(RECORDS, StubModel()).answer({"question": "status?", "claim_id": "CLM-9999"})
     assert code == 404 and body == {"error": "not_found"}
 
@@ -101,10 +109,12 @@ def call(srv, path, data=None, raw=None):
 
 
 def test_healthz(server):
+    # covers: R9
     assert call(server, "/healthz") == (200, {"status": "ok"})
 
 
 def test_readyz_has_timed_checks_and_no_internals(server):
+    # covers: R9
     code, body = call(server, "/readyz")
     assert code == 200 and body["status"] == "ready" and body["checks"]
     for c in body["checks"]:
@@ -114,6 +124,7 @@ def test_readyz_has_timed_checks_and_no_internals(server):
 
 
 def test_readyz_503_when_store_empty():
+    # covers: R9
     srv = make_server(Pipeline({}, StubModel()))
     t = threading.Thread(target=srv.serve_forever, daemon=True)
     t.start()
@@ -127,6 +138,7 @@ def test_readyz_503_when_store_empty():
 
 
 def test_answer_route_ok_and_bad_input(server):
+    # covers: R8
     code, body = call(server, "/v1/answer", {"question": "What is the status?", "claim_id": "CLM-1002"})
     assert code == 200 and body["value"] == "APPROVED"
     assert call(server, "/v1/answer", {"question": "q"})[0] == 400
@@ -136,10 +148,12 @@ def test_answer_route_ok_and_bad_input(server):
 
 
 def test_server_binds_localhost_name():
+    # covers: R9
     import inspect
     import service.app as app
     assert 'host="localhost"' in inspect.getsource(app.make_server)
 
 
 def test_smoke_main_returns_zero():
+    # covers: R9
     assert smoke_main() == 0

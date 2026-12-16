@@ -1,14 +1,14 @@
 # fde-engagement-kit
 
+Contoso Claims Co. is a fictional customer, and this is a training scenario, not a client engagement. The kit takes that customer from requirements to a running, evaluated, handed-off LLM integration behind a deterministic stub model, with no network and no model calls.
+
 [![CI](https://github.com/mpuodziukas-labs/fde-engagement-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/mpuodziukas-labs/fde-engagement-kit/actions/workflows/ci.yml)
 
 Shows: taking a customer from requirements to a running, evaluated, handed-off LLM integration. One fictional customer ("Contoso Claims Co."), a deterministic stub model behind an interface, no network, no model calls.
 
 Python 3 standard library plus `pyyaml` and `pytest`.
 
-## Honesty Statement
-
-The customer is fictional and every number, name and record is synthetic. The model is a deterministic stub behind a one-method interface, so no result here says anything about how a real model would behave. This is a method demo, not a client engagement: it shows how the work is structured and checked, not an outcome for any organization.
+The requirements are in `SPEC.md`; `python3 tools/spec_trace.py --table` prints the test that covers each one.
 
 ## Quickstart
 
@@ -20,15 +20,15 @@ make test
 
 | Section | What it does | Solutions architect and FDE tasks it shows |
 |---|---|---|
-| `intake/` | Requirements file plus a validator that rejects missing SLOs, unknown data classes and contradictory constraints | Customer discovery: requirements capture, constraint triage, catching an impossible ask in week one |
+| `intake/` | Requirements file plus a validator that rejects missing SLOs, unknown data classes and contradictory constraints | Customer discovery: requirements capture, constraint triage, rejecting a contradictory requirements file before design starts |
 | `design/` | Picks a deployment pattern by explicit ordered rules, prints the rule that fired and each rejected alternative, writes `SOLUTION-DESIGN.md` | Architecture options with reasons, sizing from volume and SLO, risks and open questions |
-| `connectors/` | CSV and webhook connectors: schema mapping, field validation, idempotent ingest, retry with backoff, dead-letter file | Customer data integration that survives bad rows, duplicates and flaky sinks |
+| `connectors/` | CSV and webhook connectors: schema mapping, field validation, idempotent ingest, retry with backoff, dead-letter file | Customer data integration: bad rows, duplicates and a simulated flaky sink are handled in tests |
 | `service/` | Stdlib HTTP service: `/healthz`, `/readyz` with per-check timing, `/v1/answer` with validation and PII redaction before the model | Getting an integration running, health design, data-boundary control |
 | `poc/` | Agreed success criteria, a 40-case synthetic golden set, PASS or FAIL per criterion with a Wilson interval, a planted regression that must fail | Proof-of-concept exit criteria agreed up front and checked by a script |
-| `handoff/` | Generated runbook, security questionnaire (unevidenced answers print as GAP), handoff checklist | Stakeholder handoff to the customer's operators, security review responses tied to evidence |
+| `handoff/` | Runbook, security questionnaire (unevidenced answers print as GAP) and handoff checklist, written by `handoff/generate.py` | Stakeholder handoff to the customer's operators, security review responses tied to evidence |
 | `scripts/verify.sh` | Runs everything, builds generated files twice and compares them, `--selftest` plants defects | Repeatable delivery with a gate |
 
-## 60-second run
+## Running the kit
 
 ```
 pip install pytest pyyaml
@@ -74,6 +74,10 @@ Limits first: every row below is about the stub and the synthetic fixtures, not 
 | Redaction misses a PII shape | `tests/test_service.py::test_pii_redacted_before_model`; the SSN mutant in `make mutants` | Any shape outside the three regular expressions (email, phone, SSN) |
 | The accuracy criterion passes on a degraded model | `python3 -m poc.eval --plant accuracy` must FAIL | A real model: the stub and the golden set share one author |
 | A questionnaire answer cites evidence that does not exist | `handoff/audit.py` via `tests/test_handoff.py::test_audit_flags_answered_row_with_missing_evidence`; selftest plant | Evidence that exists but does not support the answer |
+
+## Honesty Statement
+
+The customer is fictional and every number, name and record is synthetic. The model is a deterministic stub behind a one-method interface, so no result here says anything about how a real model would behave. This method demo shows how the work is structured and checked, not an outcome for any organization.
 
 ## Limitations
 
